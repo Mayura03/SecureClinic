@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecureClinic UI</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      --bg: #eef4ff;
+      --bg-accent: #f8fbff;
+      --card: rgba(255,255,255,0.84);
+      --card-border: rgba(148,163,184,0.20);
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #059669;
+      --danger: #dc2626;
+      --shadow: 0 18px 40px rgba(15, 23, 42, 0.10);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, #dbeafe 0%, transparent 30%),
+        radial-gradient(circle at top right, #e0e7ff 0%, transparent 28%),
+        linear-gradient(180deg, var(--bg-accent) 0%, var(--bg) 100%);
+      min-height: 100vh;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(15, 23, 42, 0.86);
+      color: white;
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #60a5fa, #1d4ed8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      box-shadow: 0 10px 18px rgba(37, 99, 235, 0.26);
+    }
+
+    .navbar h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .nav-sub,
+    .nav-right {
+      font-size: 14px;
+      color: rgba(255,255,255,0.82);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 40px 24px 32px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 42px;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+      color: #183b8c;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(260px, 1fr));
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .section-tag {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .card h2 {
+      margin: 0 0 18px;
+      font-size: 28px;
+      color: #183b8c;
+      letter-spacing: -0.3px;
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 7px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid #cbd5e1;
+      background: rgba(255,255,255,0.95);
+      outline: none;
+      font-size: 14px;
+      color: var(--text);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+      transform: translateY(-1px);
+    }
+
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    button {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: none;
+      margin-top: 16px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.2px;
+      transition: transform 0.16s ease, box-shadow 0.18s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.12);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+    }
+
+    .secondary {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: white;
+    }
+
+    .danger {
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      color: white;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .status {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      display: none;
+      border: 1px solid transparent;
+    }
+
+    .success {
+      display: block;
+      background: #ecfdf5;
+      color: #065f46;
+      border-color: #a7f3d0;
+    }
+
+    .error {
+      display: block;
+      background: #fef2f2;
+      color: #991b1b;
+      border-color: #fecaca;
+    }
+
+    .token-box {
+      word-break: break-word;
+      background: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px dashed #cbd5e1;
+      font-size: 12px;
+      margin-top: 8px;
+      min-height: 48px;
+    }
+
+    .appointments-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .appt {
+      border: 1px solid #dbeafe;
+      border-radius: 18px;
+      padding: 16px;
+      margin-top: 12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(248,250,252,0.96));
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.07);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .appt::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 5px;
+      background: linear-gradient(180deg, #2563eb, #60a5fa);
+    }
+
+    .appt p {
+      margin: 7px 0;
+      font-size: 14px;
+      padding-left: 6px;
+    }
+
+    .appt strong {
+      color: #183b8c;
+    }
+
+    @media (max-width: 1200px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(280px, 1fr));
+      }
+    }
+
+    @media (max-width: 740px) {
+      .navbar {
+        padding: 14px 18px;
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+      }
+
+      .container {
+        padding: 28px 16px 28px;
+      }
+
+      h1 {
+        font-size: 34px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .row,
+      .appointments-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <div class="brand">
+      <div class="brand-badge">S</div>
+      <div>
+        <h2>SecureClinic</h2>
+        <div class="nav-sub">Medical Appointment System</div>
+      </div>
+    </div>
+    <div class="nav-right">Secure frontend demo</div>
+  </div>
+
+  <div class="container">
+    <div class="hero">
+      <h1>SecureClinic</h1>
+      <p class="subtitle">A polished, secure medical appointment management interface</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="section-tag">Account Setup</div>
+        <h2>Register</h2>
+        <label>Name</label>
+        <input id="regName" type="text" placeholder="Enter full name" />
+
+        <label>Email</label>
+        <input id="regEmail" type="email" placeholder="Enter email" />
+
+        <label>Password</label>
+        <input id="regPassword" type="password" placeholder="Enter password" />
+
+        <label>Role</label>
+        <select id="regRole">
+          <option value="patient">Patient</option>
+          <option value="admin">Admin</option>
+        </select>
+
+        <button class="primary" onclick="registerUser()">Register</button>
+        <div id="registerStatus" class="status"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-tag">Authentication</div>
+        <h2>Login</h2>
+        <label>Email</label>
+        <input id="loginEmail" type="email" placeholder="Enter email" />
+
+        <label>Password</label>
+        <input id="loginPassword" type="password" placeholder="Enter password" />
+
+        <button class="secondary" onclick="loginUser()">Login</button>
+        <div id="loginStatus" class="status"></div>
+        <div class="muted">Authentication status</div>
+        <div id="tokenBox" class="token-box">No active session</div>
+      </div>
+
+      <div class="card">
+        <div class="section-tag">Booking</div>
+        <h2>Create Appointment</h2>
+        <label>Doctor</label>
+        <input id="doctor" type="text" placeholder="Dr. Smith" />
+
+        <div class="row">
+          <div>
+            <label>Date</label>
+            <input id="date" type="date" />
+          </div>
+          <div>
+            <label>Time</label>
+            <input id="time" type="time" />
+          </div>
+        </div>
+
+        <label>Reason</label>
+        <textarea id="reason" placeholder="Reason for appointment"></textarea>
+
+        <button class="primary" onclick="createAppointment()">Create Appointment</button>
+        <div id="appointmentStatus" class="status"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-tag">Overview</div>
+        <h2>Appointments</h2>
+        <div class="appointments-actions">
+          <button class="secondary" onclick="loadAppointments()">Load Appointments</button>
+          <button class="danger" onclick="logoutUser()">Logout</button>
+        </div>
+        <div id="appointmentsList" class="muted">No appointments loaded yet.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = '/api';
+
+    function showStatus(elementId, message, isError = false) {
+      const el = document.getElementById(elementId);
+      el.className = `status ${isError ? 'error' : 'success'}`;
+      el.innerText = message;
+    }
+
+    function setToken(token) {
+      localStorage.setItem('token', token);
+      document.getElementById('tokenBox').innerText = token ? 'Session active — JWT stored for demo' : 'No active session';
+    }
+
+    function getToken() {
+      return localStorage.getItem('token');
+    }
+
+    function logoutUser() {
+      localStorage.removeItem('token');
+      document.getElementById('tokenBox').innerText = 'No active session';
+      document.getElementById('appointmentsList').innerHTML = '<div class="muted">Logged out successfully.</div>';
+    }
+
+    function formatError(data) {
+      if (data?.errors?.length) {
+        return data.errors.map(e => e.msg).join(', ');
+      }
+      return data?.msg || 'Something went wrong';
+    }
+
+    async function registerUser() {
+      const payload = {
+        name: document.getElementById('regName').value,
+        email: document.getElementById('regEmail').value,
+        password: document.getElementById('regPassword').value,
+        role: document.getElementById('regRole').value
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/auth/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          showStatus('registerStatus', formatError(data), true);
+          return;
+        }
+
+        if (data.token) setToken(data.token);
+        showStatus('registerStatus', 'Registration successful');
+      } catch (err) {
+        showStatus('registerStatus', err.message, true);
+      }
+    }
+
+    async function loginUser() {
+      const payload = {
+        email: document.getElementById('loginEmail').value,
+        password: document.getElementById('loginPassword').value
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          showStatus('loginStatus', formatError(data), true);
+          return;
+        }
+
+        setToken(data.token);
+        showStatus('loginStatus', 'Login successful');
+      } catch (err) {
+        showStatus('loginStatus', err.message, true);
+      }
+    }
+
+    async function createAppointment() {
+      const token = getToken();
+      if (!token) {
+        showStatus('appointmentStatus', 'Please login first', true);
+        return;
+      }
+
+      const payload = {
+        doctor: document.getElementById('doctor').value,
+        date: document.getElementById('date').value,
+        time: document.getElementById('time').value,
+        reason: document.getElementById('reason').value
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/appointments`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          showStatus('appointmentStatus', formatError(data), true);
+          return;
+        }
+
+        showStatus('appointmentStatus', 'Appointment created successfully');
+        document.getElementById('doctor').value = '';
+        document.getElementById('date').value = '';
+        document.getElementById('time').value = '';
+        document.getElementById('reason').value = '';
+        loadAppointments();
+      } catch (err) {
+        showStatus('appointmentStatus', err.message, true);
+      }
+    }
+
+    async function loadAppointments() {
+      const token = getToken();
+      const list = document.getElementById('appointmentsList');
+
+      if (!token) {
+        list.innerHTML = '<div class="muted">Please login first.</div>';
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/appointments`, {
+          method: 'GET',
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          list.innerHTML = `<div class="status error" style="display:block;">${formatError(data)}</div>`;
+          return;
+        }
+
+        if (!Array.isArray(data) || data.length === 0) {
+          list.innerHTML = '<div class="muted">No appointments found.</div>';
+          return;
+        }
+
+        list.innerHTML = data.map(appt => `
+          <div class="appt">
+            <p><strong>Doctor:</strong> ${appt.doctor}</p>
+            <p><strong>Date:</strong> ${appt.date}</p>
+            <p><strong>Time:</strong> ${appt.time}</p>
+            <p><strong>Reason:</strong> ${appt.reason || 'Not provided'}</p>
+            <p><strong>Status:</strong> ${appt.status || 'Booked'}</p>
+            <p><strong>ID:</strong> ${appt._id}</p>
+          </div>
+        `).join('');
+      } catch (err) {
+        list.innerHTML = `<div class="status error" style="display:block;">${err.message}</div>`;
+      }
+    }
+
+    document.getElementById('tokenBox').innerText = getToken() ? 'Session active — JWT stored for demo' : 'No active session';
+  </script>
+</body>
+</html>
