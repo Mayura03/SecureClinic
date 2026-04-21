@@ -1,18 +1,18 @@
 const jwt = require('jsonwebtoken');
-const User = require('../models/User');
 
-exports.protect = async (req, res, next) => {
-  let token;
-  if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
-    token = req.headers.authorization.split(' ')[1];
+module.exports = function (req, res, next) {
+  const token = req.header('Authorization');
+
+  if (!token) {
+    return res.status(401).json({ msg: 'No token, authorization denied' });
   }
-  if (!token) return res.status(401).json({ msg: 'No token, authorization denied' });
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    req.user = await User.findById(decoded.id).select('-password');
+    const actualToken = token.startsWith('Bearer ') ? token.split(' ')[1] : token;
+    const decoded = jwt.verify(actualToken, process.env.JWT_SECRET);
+    req.user = decoded;
     next();
   } catch (err) {
-    res.status(401).json({ msg: 'Token invalid' });
+    res.status(401).json({ msg: 'Token is not valid' });
   }
 };
