@@ -1,11 +1,13 @@
-SecureClinic — Secure Medical Appointment System
+# SecureClinic — Secure Medical Appointment System
 
-# Overview
+## Overview
 SecureClinic is a secure web application for managing medical appointments. It demonstrates modern web security practices including authentication, authorization, input validation, and security testing.
 
 The system supports multiple user roles and provides a simple frontend UI interacting with a secure backend API.
 
-# Features
+---
+
+## Features
 - User Registration & Login
 - JWT-based Authentication
 - Role-Based Access Control (Admin & Patient)
@@ -18,12 +20,16 @@ The system supports multiple user roles and provides a simple frontend UI intera
 - Functional Testing using Mocha, Chai, Supertest
 - Security Testing using OWASP ZAP
 
-# Application Layers
+---
+
+## Application Layers
 - **View Layer**: Simple HTML UI (`public/index.html`)
 - **Application Layer**: Express.js routes, controllers, middleware
 - **Data Layer**: MongoDB with Mongoose
 
-# Tech Stack
+---
+
+## Tech Stack
 - Node.js
 - Express.js
 - MongoDB & Mongoose
@@ -34,13 +40,14 @@ The system supports multiple user roles and provides a simple frontend UI intera
 - Morgan
 - Mocha, Chai, Supertest
 
-# Installation & Setup
+---
 
-## 1. Clone the repository
+## Installation & Setup
+
+### 1. Clone the repository
 ```bash
 git clone https://github.com/YOUR-USERNAME/SecureClinic.git
 cd SecureClinic
-
 2. Install dependencies
 npm install
 3. Create .env file
@@ -109,8 +116,9 @@ Video Demonstration
 Appendix
 
 Security testing screenshots and results are available in:
+
 appendix/security-test-results/
 Author
 Name: MAYURA KANNAPPAN
-Student ID: 24291862
-Course: M SC CYBER SECURITY
+Student ID: 2429182
+Course: M SC Cyber security
