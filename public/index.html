@@ -213,6 +213,22 @@
       background: linear-gradient(135deg, #dc2626, #ef4444);
       color: white;
     }
+    .delete-btn {
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+  color: white;
+  border: none;
+  padding: 10px 12px;
+  margin-top: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  width: 100%;
+}
+
+.delete-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.12);
+}
 
     .muted {
       color: var(--muted);
@@ -434,10 +450,11 @@
     }
 
     function logoutUser() {
-      localStorage.removeItem('token');
-      document.getElementById('tokenBox').innerText = 'No active session';
-      document.getElementById('appointmentsList').innerHTML = '<div class="muted">Logged out successfully.</div>';
-    }
+  localStorage.removeItem('token');
+  localStorage.removeItem('userRole');
+  document.getElementById('tokenBox').innerText = 'No active session';
+  document.getElementById('appointmentsList').innerHTML = '<div class="muted">Logged out successfully.</div>';
+}
 
     function formatError(data) {
       if (data?.errors?.length) {
@@ -496,7 +513,8 @@
         }
 
         setToken(data.token);
-        showStatus('loginStatus', 'Login successful');
+        localStorage.setItem('userRole', data.role);
+showStatus('loginStatus', 'Login successful');
       } catch (err) {
         showStatus('loginStatus', err.message, true);
       }
@@ -543,6 +561,39 @@
         showStatus('appointmentStatus', err.message, true);
       }
     }
+    async function deleteAppointment(id) {
+  const token = getToken();
+
+  if (!token) {
+    alert('Please login first');
+    return;
+  }
+
+  const confirmDelete = confirm('Are you sure you want to delete this appointment?');
+  if (!confirmDelete) return;
+
+  try {
+    const res = await fetch(`${API_BASE}/appointments/${id}`, {
+      method: 'DELETE',
+      headers: {
+        'Authorization': `Bearer ${token}`
+      }
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      alert(data.msg || 'Delete failed');
+      return;
+    }
+
+    alert('Appointment deleted successfully');
+    loadAppointments();
+  } catch (err) {
+    alert('Error deleting appointment');
+    console.error(err);
+  }
+}
 
     async function loadAppointments() {
       const token = getToken();
@@ -573,16 +624,19 @@
           return;
         }
 
-        list.innerHTML = data.map(appt => `
-          <div class="appt">
-            <p><strong>Doctor:</strong> ${appt.doctor}</p>
-            <p><strong>Date:</strong> ${appt.date}</p>
-            <p><strong>Time:</strong> ${appt.time}</p>
-            <p><strong>Reason:</strong> ${appt.reason || 'Not provided'}</p>
-            <p><strong>Status:</strong> ${appt.status || 'Booked'}</p>
-            <p><strong>ID:</strong> ${appt._id}</p>
-          </div>
-        `).join('');
+        const userRole = localStorage.getItem('userRole');
+
+list.innerHTML = data.map(appt => `
+  <div class="appt">
+    <p><strong>Doctor:</strong> ${appt.doctor}</p>
+    <p><strong>Date:</strong> ${appt.date}</p>
+    <p><strong>Time:</strong> ${appt.time}</p>
+    <p><strong>Reason:</strong> ${appt.reason || 'Not provided'}</p>
+    <p><strong>Status:</strong> ${appt.status || 'Booked'}</p>
+    <p><strong>ID:</strong> ${appt._id}</p>
+    ${userRole === 'admin' ? `<button class="delete-btn" onclick="deleteAppointment('${appt._id}')">Delete</button>` : ''}
+  </div>
+`).join('');
       } catch (err) {
         list.innerHTML = `<div class="status error" style="display:block;">${err.message}</div>`;
       }
